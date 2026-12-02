@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: guiwu
+
+  # 本地私有配置（不会提交到 Git），用于放数据库密码等
+  config:
+    import: optional:file:./application-local.yml
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/guiwu?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+
+  # Redis 不可用时业务会自动降级到数据库，不影响启动
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 500ms
+      connect-timeout: 500ms
+
+server:
+  port: ${SERVER_PORT:1237}
+
+jwt:
+  # 仅用于本地开发，部署时务必通过环境变量 JWT_SECRET 覆盖
+  secret: "${JWT_SECRET:guiwu-dev-secret-please-change}"
+  expiration: 86400000
+  refresh-expiration: 604800000
+  header: token
+  token-prefix: ""
+
+file:
+  upload-dir: ${FILE_UPLOAD_DIR:uploads}
+  max-size: 5242880
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+logging:
+  charset:
+    console: UTF-8
+  level:
+    org.example.guiwu: info

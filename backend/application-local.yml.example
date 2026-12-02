@@ -1,0 +1,4 @@
+spring:
+  datasource:
+    username: root
+    password: 你的数据库密码
