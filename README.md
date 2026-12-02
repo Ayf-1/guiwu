@@ -2,6 +2,8 @@
 
 发布丢失 / 拾取信息后，系统自动用**图像指纹 + 文本相似度**找出可能匹配的另一条信息，并驱动“匹配 → 认领 → 完成”的闭环。
 
+[![CI](https://github.com/Ayf-1/guiwu/actions/workflows/ci.yml/badge.svg)](https://github.com/Ayf-1/guiwu/actions/workflows/ci.yml)
+
 > 当前进度：P0–P6 已完成（骨架、物品发布、匹配、认领、管理端与数据看板、Docker 部署）。
 > 完整排期见文末。
 
@@ -156,6 +158,15 @@ docker compose up -d --build
 | 健康检查 | `GET /api/health` |
 
 ## 核心设计
+
+```mermaid
+flowchart LR
+    Browser[Vue 3 + Element Plus] -->|JWT / REST| API[Spring Boot 3]
+    API --> MySQL[(MySQL 8)]
+    API --> Redis[(Redis)]
+    API --> Match[pHash + 中文 bigram Jaccard]
+    API --> Upload[本地图片存储 / Nginx 代理]
+```
 
 ### 匹配算法
 
